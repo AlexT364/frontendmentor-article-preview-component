@@ -3,34 +3,72 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- displays site properly based on user's device -->
-
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="./images/favicon-32x32.png"
-    />
-
-    <title>Frontend Mentor | Article preview component</title>
-
-    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-    <style>
-      .attribution {
-        font-size: 11px;
-        text-align: center;
-      }
-      .attribution a {
-        color: hsl(228, 45%, 44%);
-      }
-    </style>
+    <title>Article Preview Card</title>
+    <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body>
-    Shift the overall look and feel by adding these wonderful touches to
-    furniture in your home Ever been in a room and felt like something was
-    missing? Perhaps it felt slightly bare and uninviting. I’ve got some simple
-    tips to help you make any room feel complete. Michelle Appleton 28 Jun 2020
-    Share
+    <article class="card">
+      <div class="image-container">
+        <img src="images/drawers.jpg" alt="Drawers" />
+      </div>
+
+      <div class="card__container">
+        <div class="card__content">
+          <h1>
+            Shift the overall look and feel by adding these wonderful touches to
+            furniture in your home
+          </h1>
+          <p>
+            Ever been in a room and felt like something was missing? Perhaps it
+            felt slightly bare and uninviting. I’ve got some simple tips to help
+            you make any room feel complete.
+          </p>
+        </div>
+
+        <footer class="card__footer">
+          <div class="footer__author">
+            <img src="images/avatar-michelle.jpg" alt="Michelle Appleton" />
+            <div class="footer__author-info">
+              <p>Michelle Appleton</p>
+              <time datetime="2020-06-28">28 Jun 2020</time>
+            </div>
+          </div>
+
+          <div class="footer__actions">
+            <button
+              class="share-button"
+              type="button"
+              aria-expanded="false"
+              aria-label="share article"
+              aria-haspopup="menu"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="13">
+                <path
+                  d="M15 6.5L8.5 0v4H7C3.134 4 0 7.134 0 11c0 .667.083 1.317.243 1.94C1.118 10.363 3.91 8.5 7 8.5h1.5v4L15 6.5z"
+                />
+              </svg>
+            </button>
+            <div
+              class="footer__share-popup"
+              role="menu"
+              aria-label="share options"
+              aria-hidden="true"
+            >
+              <span>Share</span>
+              <a href="#"
+                ><img src="images/icon-facebook.svg" alt="Facebook"
+              /></a>
+              <a href="#"
+                ><img src="images/icon-twitter.svg" alt="Twitter"
+              /></a>
+              <a href="#"
+                ><img src="images/icon-pinterest.svg" alt="Pinterest"
+              /></a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </article>
 
     <div class="attribution">
       Challenge by
@@ -38,5 +76,7 @@
         >Frontend Mentor</a
       >. Coded by <a href="#">Your Name Here</a>.
     </div>
+
+    <script src="./js/script.js"></script>
   </body>
 </html>

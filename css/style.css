@@ -1,0 +1,226 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap");
+
+:root {
+  /* Colors */
+  --very-dark-grayish-blue: hsl(217, 19%, 35%);
+  --desaturated-dark-blue: hsl(214, 17%, 51%);
+  --grayish-blue: hsl(212, 23%, 69%);
+  --light-grayish-blue: hsl(210, 46%, 95%);
+  --white: hsl(0, 100%, 100%);
+
+  /* Font weights */
+  --fw-light: 300;
+  --fw-normal: 500;
+  --fw-bold: 700;
+
+  /* Body copy font size */
+  --fs-base: 0.8125rem; /*13px*/
+}
+
+*,
+::after,
+::before {
+  box-sizing: border-box;
+  padding: 0px;
+  margin: 0px;
+}
+
+h1 {
+  font-size: calc(var(--fs-base) * 1.2);
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+body {
+  font-family: "Manrope", sans-serif, monospace;
+  font-size: var(--fs-base);
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: center;
+  height: 100vh;
+  color: var(--very-dark-grayish-blue);
+  background-color: var(--light-grayish-blue);
+}
+
+.card {
+  margin-top: auto;
+  width: clamp(15rem, 85%, 25rem);
+  background-color: var(--white);
+  border-radius: 10px;
+}
+
+.card__content {
+  padding: 1rem 2rem;
+}
+.card__content h1 {
+  line-height: 1.6rem;
+}
+.card__content p {
+  color: var(--desaturated-dark-blue);
+  margin-top: 1rem;
+  line-height: 1.4rem;
+}
+
+.image-container > img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  aspect-ratio: 16/9;
+  border-radius: 10px 10px 0px 0px;
+}
+
+/* FOOTER */
+
+.card__footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  height: 4rem;
+}
+
+.footer__author {
+  height: 100%;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-right: auto;
+  padding-left: 2rem;
+}
+
+.footer__author-info p {
+  font-weight: var(--fw-bold);
+}
+
+.footer__author-info time {
+  color: var(--grayish-blue);
+}
+
+.footer__author > img {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  width: 2.5rem;
+}
+
+.share-button {
+  position: relative;
+  z-index: 10;
+  margin-right: 2rem;
+  background-color: var(--light-grayish-blue);
+  padding: 0.4rem;
+  border-radius: 50%;
+}
+
+.share-button path {
+  fill: var(--desaturated-dark-blue);
+}
+
+.footer__share-popup {
+  /* display: none; */
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--white);
+  background-color: var(--very-dark-grayish-blue);
+  height: 100%;
+  width: 100%;
+  justify-content: space-evenly;
+  align-items: center;
+  padding-right: 25%;
+  padding-left: 1rem;
+  border-radius: 0 0 10px 10px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.footer__share-popup span {
+  color: var(--grayish-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.4rem;
+}
+
+.card.active .footer__share-popup {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.card.active .share-button {
+  background-color: var(--desaturated-dark-blue);
+}
+
+.card.active .share-button path {
+  fill: var(--light-grayish-blue);
+}
+
+@media (min-width: 720px) {
+  .card {
+    display: flex;
+    width: clamp(20rem, 80%, 45rem);
+  }
+
+  .card__container {
+    display: flex;
+    flex-flow: column nowrap;
+    padding: 1rem;
+  }
+
+  .card__footer {
+    margin-top: auto;
+  }
+
+  .image-container {
+    width: 100%;
+  }
+  .image-container > img {
+    border-radius: 10px 0 0 10px;
+    object-position: center;
+    height: 100%;
+  }
+
+  .footer__actions {
+    position: relative;
+  }
+
+  .footer__share-popup {
+    border-radius: 10px;
+    height: auto;
+    width: auto;
+    padding: 1rem 2rem;
+    gap: 1rem;
+    top: calc(-100% - 1rem);
+    left: calc(50% - 1rem);
+    transform: translateX(-50%);
+  }
+
+  .card.active .footer__share-popup {
+    top: calc(-100% - 2.5rem);
+    transform: translateX(-50%);
+  }
+
+  .footer__share-popup::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 0.5rem solid transparent;
+    border-top-color: var(--very-dark-grayish-blue);
+  }
+}
+
+.attribution {
+  margin-top: auto;
+  font-size: 11px;
+  text-align: center;
+}
+
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}

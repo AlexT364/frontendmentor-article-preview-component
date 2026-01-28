@@ -1,15 +1,13 @@
-const card = document.getElementById("articleCard");
-const shareButton = document.getElementById("shareButton");
+const shareButton = document.querySelector(".share-button");
+const articleCard = document.querySelector(".card");
+const popup = document.querySelector(".footer__share-popup");
 
-shareButton.addEventListener("click", function (event) {
-  // Предотвращаем всплытие события
-  event.stopPropagation();
-  card.classList.toggle("active");
-});
+shareButton.addEventListener("click", handleShareButtonClick);
 
-// Закрывать по клику вне компонента
-document.addEventListener("click", function (event) {
-  if (!card.contains(event.target)) {
-    card.classList.remove("active");
-  }
-});
+function handleShareButtonClick() {
+  const isActive = articleCard.classList.toggle("active");
+
+  shareButton.setAttribute("aria-expanded", isActive);
+
+  popup.setAttribute("aria-hidden", !isActive);
+}
